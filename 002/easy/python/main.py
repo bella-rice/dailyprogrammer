@@ -18,7 +18,7 @@ while True:
 					break
 				except ValueError as e:
 					print("The values must be numeric.")
-			print(f"Voltage: {voltage / intensity}")
+			print(f"Resistance: {voltage / intensity}")
 		case "i" | "intensity":
 			while True:
 				try:
