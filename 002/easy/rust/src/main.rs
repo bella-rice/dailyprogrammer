@@ -20,6 +20,24 @@ fn input<T: std::str::FromStr>(request: &str, invalid_msg: Option<&str>) -> T {
     }
 }
 
+fn calc_ohm_law(value_x: &str, calculation_type: char, value_y: &str) -> f64 {
+    let x: f64 = input(
+        format!("Enter {value_x}: ").as_str(),
+        Some("The entered value is invalid. Please enter a number."),
+    );
+    let y: f64 = input(
+        format!("Enter {value_y}: ").as_str(),
+        Some("The entered value is invalid. Please enter a number."),
+    );
+    match calculation_type {
+        '*' => x * y,
+        '/' => x / y,
+        _ => {
+            panic!("Error: The calculation type '{calculation_type}' is not a valid type!")
+        }
+    }
+}
+
 fn main() {
     loop {
         let calc: String = input(
@@ -28,23 +46,26 @@ fn main() {
         );
         match calc.to_lowercase().as_str() {
             "v" | "voltage" => {
-                let resistance: f64 = input("Resistance: ", Some("The value must be numeric."));
-                let intensity: f64 = input("Intensity: ", Some("The value must be numeric."));
-                println!("Calculated voltage: {}", resistance * intensity);
+                println!(
+                    "Calculated voltage: {}",
+                    calc_ohm_law("resistance", '*', "intensity")
+                );
             }
             "r" | "resistance" => {
-                let voltage: f64 = input("Voltage: ", Some("The value must be numeric."));
-                let intensity: f64 = input("Intensity: ", Some("The value must be numeric."));
-                println!("Calculated resistance: {}", voltage / intensity);
+                println!(
+                    "Calculated resistance: {}",
+                    calc_ohm_law("voltage", '/', "intensity")
+                );
             }
             "i" | "intensity" => {
-                let voltage: f64 = input("Voltage: ", Some("The value must be numeric."));
-                let resistance: f64 = input("Resistance: ", Some("The value must be numeric."));
-                println!("Calculated intensity: {}", voltage / resistance);
+                println!(
+                    "Calculated intensity: {}",
+                    calc_ohm_law("voltage", '/', "resistance")
+                );
             }
             "e" | "exit" => break,
             _ => {
-                println!("The selected option is not valid. Please, try again.");
+                println!("The selected option is invalid. Please try again.");
             }
         }
         println!();
