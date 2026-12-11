@@ -25,10 +25,12 @@ fn calc_ohm_law(value_x: &str, calculation_type: char, value_y: &str) -> f64 {
         format!("Enter {value_x}: ").as_str(),
         Some("The entered value is invalid. Please enter a number."),
     );
+
     let y: f64 = input(
         format!("Enter {value_y}: ").as_str(),
         Some("The entered value is invalid. Please enter a number."),
     );
+
     match calculation_type {
         '*' => x * y,
         '/' => x / y,
@@ -44,6 +46,7 @@ fn main() {
             "What do you want to calculate? (v:voltage/r:resistance/i:intensity/e:exit): ",
             None,
         );
+
         match calc.to_lowercase().as_str() {
             "v" | "voltage" => {
                 println!(
@@ -68,6 +71,7 @@ fn main() {
                 println!("The selected option is invalid. Please try again.");
             }
         }
+
         println!();
     }
 }
